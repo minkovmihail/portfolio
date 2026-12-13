@@ -1,0 +1,80 @@
+@use '../../styles/colors' as *;
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.72rem 1.45rem;
+  border: 1px solid transparent;
+  border-radius: $radius-pill;
+  font: inherit;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    color $duration-fast ease,
+    background $duration-fast ease,
+    border-color $duration-fast ease,
+    box-shadow $duration-med ease,
+    transform $duration-fast $ease-out-soft;
+
+  @include focus-ring;
+
+  &:active {
+    transform: translateY(1px) scale(0.99);
+  }
+
+  svg {
+    width: 1em;
+    height: 1em;
+    flex-shrink: 0;
+  }
+
+  // Solid pill — light fill, dark text.
+  &--solid {
+    background: linear-gradient(180deg, #eaf3ff, $color-title);
+    border-color: rgb(234 243 255 / 0.9);
+    color: #0a1526;
+    box-shadow:
+      0 0 0 1px rgb(186 213 255 / 0.2),
+      0 0.35rem 1.6rem rgb(114 167 255 / 0.28);
+
+    &:hover {
+      box-shadow:
+        0 0 0 1px rgb(186 213 255 / 0.35),
+        0 0.5rem 2.2rem rgb(114 167 255 / 0.45);
+    }
+  }
+
+  // Outline pill — glassy with a subtle inner light.
+  &--outline {
+    @include glass-surface;
+    color: $color-title;
+
+    &:hover {
+      color: $color-bright;
+      border-color: rgb(186 213 255 / 0.3);
+      box-shadow: 0 0.4rem 1.8rem rgb(3 7 19 / 0.55);
+    }
+  }
+
+  // Bare text link with a chevron affordance.
+  &--ghost {
+    padding-inline: 0.4rem;
+    color: $color-accent;
+
+    &:hover {
+      color: $color-bright;
+    }
+  }
+
+  &--small {
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+  }
+}

@@ -1,0 +1,210 @@
+@use '../../styles/colors' as *;
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.about {
+  &__intro {
+    margin-bottom: clamp(3rem, 8vh, 5rem);
+
+    h1 {
+      margin: 0 0 1.2rem;
+      letter-spacing: -0.045em;
+      @include fluid-type(2.1rem, 6vw, 3.2rem);
+    }
+
+    p {
+      max-width: 38rem;
+      margin: 0;
+      color: $color-muted;
+      text-wrap: pretty;
+    }
+  }
+
+  &__section {
+    margin-bottom: clamp(3rem, 8vh, 5rem);
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+}
+
+// Recommendations -----------------------------------------------------------
+.recommendations {
+  display: grid;
+  gap: 1.1rem;
+
+  &__item {
+    margin: 0;
+    padding: 1.4rem 1.5rem;
+    @include glass-surface;
+    border-radius: $radius-card;
+
+    blockquote {
+      margin: 0 0 1rem;
+      color: $color-bright;
+      font-size: 0.98rem;
+      line-height: 1.65;
+      text-wrap: pretty;
+
+      &::before {
+        content: '“';
+        margin-right: 0.1em;
+        color: $color-accent;
+      }
+
+      &::after {
+        content: '”';
+        margin-left: 0.1em;
+        color: $color-accent;
+      }
+    }
+
+    figcaption {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.25rem 0.7rem;
+      font-size: 0.85rem;
+    }
+
+    strong {
+      color: $color-title;
+      font-weight: 600;
+    }
+
+    span {
+      color: $color-faint;
+    }
+  }
+}
+
+// Experience timeline ---------------------------------------------------------
+.timeline {
+  position: relative;
+  display: grid;
+  gap: 1.8rem;
+  margin: 0;
+  padding: 0 0 0 1.6rem;
+  list-style: none;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0.4rem;
+    bottom: 0.4rem;
+    left: 0.28rem;
+    width: 1px;
+    background: linear-gradient(
+      180deg,
+      rgb(129 169 231 / 0.5),
+      rgb(129 169 231 / 0.08)
+    );
+  }
+
+  &__item {
+    position: relative;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0.42rem;
+      left: -1.6rem;
+      width: 0.56rem;
+      height: 0.56rem;
+      translate: -0.17rem 0;
+      background: $color-canvas;
+      border: 2px solid $color-accent;
+      border-radius: 50%;
+      box-shadow: 0 0 0.6rem rgb(114 167 255 / 0.5);
+    }
+  }
+
+  &__period {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: $color-faint;
+  }
+
+  &__role {
+    margin: 0;
+    font-size: 1.05rem;
+  }
+
+  &__org {
+    margin: 0.1rem 0 0.45rem;
+    font-size: 0.9rem;
+    color: $color-accent;
+  }
+
+  &__summary {
+    max-width: 34rem;
+    margin: 0;
+    font-size: 0.9rem;
+    color: $color-muted;
+  }
+}
+
+// FAQ --------------------------------------------------------------------------
+.faq {
+  display: grid;
+  gap: 0.7rem;
+
+  &__item {
+    overflow: hidden;
+    background: rgb(13 23 42 / 0.4);
+    border: 1px solid $color-line-faint;
+    border-radius: 0.9rem;
+    transition: border-color $duration-fast ease;
+
+    &:hover,
+    &[open] {
+      border-color: $color-line-soft;
+    }
+  }
+
+  &__question {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.95rem 1.2rem;
+    color: $color-bright;
+    font-weight: 500;
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    @include focus-ring;
+
+    &::after {
+      content: '';
+      flex-shrink: 0;
+      width: 0.55rem;
+      height: 0.55rem;
+      border-right: 1.5px solid $color-muted;
+      border-bottom: 1.5px solid $color-muted;
+      rotate: 45deg;
+      translate: 0 -2px;
+      transition: rotate $duration-fast ease;
+    }
+  }
+
+  &__item[open] &__question::after {
+    rotate: -135deg;
+    translate: 0 2px;
+  }
+
+  &__answer {
+    padding: 0 1.2rem 1.1rem;
+    margin: 0;
+    font-size: 0.92rem;
+    color: $color-muted;
+  }
+}

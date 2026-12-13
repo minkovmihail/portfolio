@@ -1,0 +1,58 @@
+@use 'variables' as *;
+@use 'colors' as *;
+
+@mixin fluid-type($min, $preferred, $max) {
+  font-size: clamp(#{$min}, #{$preferred}, #{$max});
+}
+
+@mixin section-heading {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  margin: 0 0 2rem;
+  color: $color-title;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  @include fluid-type(1.35rem, 4vw, 1.9rem);
+}
+
+@mixin section-heading-lines {
+  &::before,
+  &::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgb(129 169 231 / 0.38));
+  }
+
+  &::after {
+    background: linear-gradient(90deg, rgb(129 169 231 / 0.38), transparent);
+  }
+}
+
+@mixin focus-ring {
+  &:focus-visible {
+    outline: 2px solid $color-focus;
+    outline-offset: 3px;
+  }
+}
+
+@mixin glass-surface {
+  background:
+    linear-gradient(
+      120deg,
+      rgb(186 213 255 / 0.09),
+      rgb(186 213 255 / 0.02) 40%,
+      rgb(11 16 23 / 0.07)
+    ),
+    $color-glass;
+  -webkit-backdrop-filter: blur(1.5rem) saturate(160%);
+  backdrop-filter: blur(1.5rem) saturate(160%);
+  border: 1px solid $color-glass-edge;
+}
+
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}

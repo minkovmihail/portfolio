@@ -1,0 +1,27 @@
+.card-glow {
+  position: absolute;
+  inset: -1px;
+  z-index: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+
+  &__blob {
+    position: absolute;
+    width: 60%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    translate: -50% -50%;
+    filter: blur(1.4rem);
+    mix-blend-mode: plus-lighter;
+  }
+}
+
+// Parent card opts in: `.achievement-card:hover .card-glow { opacity: 1 }`
+// handled by the card component that renders this layer.
+.achievement-card:hover .card-glow,
+.achievement-card:focus-within .card-glow {
+  opacity: 1;
+}

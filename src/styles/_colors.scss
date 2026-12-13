@@ -1,0 +1,31 @@
+// Palette extracted from the reference design.
+$color-canvas: #030713;
+$color-canvas-deep: #010409;
+$color-navy: #0d172a;
+$color-surface: #0b1322;
+
+$color-bright: #dbe9ff;
+$color-title: #bad5ff;
+$color-muted: #8ca8d1;
+$color-faint: #5f7ba6;
+
+$color-accent: #72a7ff;
+$color-accent-strong: #a9d4ff;
+$color-focus: #87b4ff;
+$color-success: #4ade80;
+
+$color-line-soft: rgb(186 213 255 / 0.14);
+$color-line-faint: rgb(186 213 255 / 0.08);
+$color-glass: rgb(13 23 42 / 0.52);
+$color-glass-edge: rgb(186 213 255 / 0.14);
+
+// Carousel deck glow blobs (CardBorderEffect palette).
+$glow-blobs: (
+  #be85ff,
+  #ff7a93,
+  #8fffad,
+  #47daff,
+  #7af2ff,
+  #ffe74d,
+  #ff8d70,
+);

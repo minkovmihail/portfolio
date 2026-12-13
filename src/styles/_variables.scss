@@ -1,0 +1,14 @@
+$font-stack:
+  'Geist', 'Geist Fallback', 'Inter', 'Segoe UI', system-ui, -apple-system,
+  sans-serif;
+
+$bp-mobile: 48rem; // dock switches from side rail to bottom bar at <= this
+
+$radius-pill: 999px;
+$radius-card: 1.25rem;
+$radius-dock: 2rem;
+
+$ease-out-soft: cubic-bezier(0.22, 0.61, 0.35, 1);
+$duration-fast: 0.25s;
+$duration-med: 0.45s;
+$duration-deck: 0.65s;

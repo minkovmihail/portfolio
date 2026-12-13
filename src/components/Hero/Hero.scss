@@ -1,0 +1,188 @@
+@use '../../styles/colors' as *;
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.hero {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  padding-block: 4rem 5rem;
+  overflow: hidden;
+  isolation: isolate;
+
+  // Atmosphere -------------------------------------------------------------
+  &__atmosphere {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  // Large soft radial glow behind the title.
+  &__glow {
+    position: absolute;
+    top: -20%;
+    left: 50%;
+    width: 90rem;
+    height: 60rem;
+    translate: -50% 0;
+    background: radial-gradient(
+      ellipse at center,
+      rgb(59 99 171 / 0.18),
+      transparent 62%
+    );
+  }
+
+  // Star field built from layered radial gradients.
+  &__stars {
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 12% 22%, rgb(219 233 255 / 0.9), transparent),
+      radial-gradient(1px 1px at 28% 64%, rgb(219 233 255 / 0.7), transparent),
+      radial-gradient(1.5px 1.5px at 41% 12%, rgb(186 213 255 / 0.8), transparent),
+      radial-gradient(1px 1px at 55% 44%, rgb(219 233 255 / 0.6), transparent),
+      radial-gradient(1px 1px at 66% 78%, rgb(219 233 255 / 0.8), transparent),
+      radial-gradient(1.5px 1.5px at 74% 26%, rgb(186 213 255 / 0.9), transparent),
+      radial-gradient(1px 1px at 84% 58%, rgb(219 233 255 / 0.7), transparent),
+      radial-gradient(1px 1px at 92% 16%, rgb(219 233 255 / 0.8), transparent),
+      radial-gradient(1px 1px at 7% 82%, rgb(219 233 255 / 0.6), transparent),
+      radial-gradient(1.5px 1.5px at 35% 90%, rgb(186 213 255 / 0.75), transparent),
+      radial-gradient(1px 1px at 60% 8%, rgb(219 233 255 / 0.7), transparent),
+      radial-gradient(1px 1px at 88% 88%, rgb(219 233 255 / 0.6), transparent);
+    animation: hero-stars-drift 90s linear infinite alternate;
+  }
+
+  &__stars--far {
+    inset: -10%;
+    opacity: 0.45;
+    scale: 1.4;
+    animation-duration: 140s;
+  }
+
+  // Vertical light beam.
+  &__beam {
+    position: absolute;
+    top: -10%;
+    left: 50%;
+    width: 12rem;
+    height: 75%;
+    translate: -50% 0;
+    background: linear-gradient(
+      180deg,
+      rgb(93 143 229 / 0.18),
+      rgb(93 143 229 / 0.05) 65%,
+      transparent
+    );
+    filter: blur(2.2rem);
+  }
+
+  // Horizon glow near the bottom.
+  &__horizon {
+    position: absolute;
+    bottom: -18rem;
+    left: 50%;
+    width: 120rem;
+    height: 36rem;
+    translate: -50% 0;
+    background: radial-gradient(
+      ellipse at center,
+      rgb(54 95 164 / 0.19),
+      transparent 65%
+    );
+  }
+
+  // Content -----------------------------------------------------------------
+  &__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    width: min(100% - 3rem, 52rem);
+    text-align: center;
+  }
+
+  &__pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.42rem 1rem;
+    @include glass-surface;
+    border-radius: $radius-pill;
+    font-size: 0.82rem;
+    color: $color-muted;
+
+    &::before {
+      content: '';
+      width: 0.45rem;
+      height: 0.45rem;
+      border-radius: 50%;
+      background: $color-success;
+      box-shadow: 0 0 0.5rem rgb(74 222 128 / 0.8);
+      animation: hero-pulse 2.4s ease-in-out infinite;
+    }
+  }
+
+  &__title {
+    margin: 0;
+    font-weight: 520;
+    letter-spacing: -0.065em;
+    line-height: 1.04;
+    color: $color-title;
+    text-wrap: balance;
+    @include fluid-type(2.7rem, min(8vw, 12vh), 7rem);
+  }
+
+  &__title-accent {
+    background: linear-gradient(100deg, $color-bright, $color-accent);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  &__intro {
+    max-width: 34rem;
+    margin: 0;
+    font-size: clamp(0.95rem, 2.4vw, 1.08rem);
+    color: $color-muted;
+    text-wrap: pretty;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.8rem;
+    margin-top: 0.4rem;
+  }
+
+  @keyframes hero-stars-drift {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(-2.5rem);
+    }
+  }
+
+  @keyframes hero-pulse {
+    0%,
+    100% {
+      opacity: 1;
+      scale: 1;
+    }
+    50% {
+      opacity: 0.55;
+      scale: 0.82;
+    }
+  }
+
+  @include reduced-motion {
+    &__stars,
+    &__pill::before {
+      animation: none;
+    }
+  }
+}
