@@ -5,7 +5,8 @@ const STAR_COLORS = ['#a9c9ff', '#5d82bd', '#d3e3ff', '#ffffff'];
 const STAR_COUNT = 110;
 
 /**
- * Randomized star field that drifts slowly downward.
+ * Randomized star field that drifts slowly downward. Rendered once at the
+ * app level as a fixed, full-viewport background behind every page.
  *
  * Stars are generated once with random positions/sizes/colors. The track is
  * 200vh tall and each star is duplicated 100vh lower, so translating the

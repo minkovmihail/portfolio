@@ -1,11 +1,12 @@
 @use '../../styles/mixins' as *;
 
-// Randomized star field drifting slowly downward. The track holds two
+// Fixed, full-viewport star field behind every page. The track holds two
 // identical 100vh bands back to back; moving it down by 100vh loops
 // seamlessly.
 .stars {
-  position: absolute;
+  position: fixed;
   inset: 0;
+  z-index: -1;
   overflow: hidden;
   pointer-events: none;
   mask-image: linear-gradient(black, transparent 92%);

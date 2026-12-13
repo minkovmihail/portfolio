@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import NavDock from './components/NavDock/NavDock.jsx';
+import Starfield from './components/Starfield/Starfield.jsx';
 import Home from './pages/Home/Home.jsx';
 import About from './pages/About/About.jsx';
 import Projects from './pages/Projects/Projects.jsx';
@@ -30,6 +31,7 @@ export default function App() {
 
   return (
     <div className="page">
+      <Starfield />
       <a className="skip-link" href="#main-content">
         Skip to content
       </a>

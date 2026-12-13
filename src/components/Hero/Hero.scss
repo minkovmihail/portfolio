@@ -12,15 +12,14 @@
   isolation: isolate;
 
   // Atmosphere -------------------------------------------------------------
+  // No opaque background here: the app-level starfield (z-index -1) shows
+  // through. This layer only adds the grid, beam and horizon glow.
   &__atmosphere {
     position: absolute;
     inset: 0;
-    z-index: -2;
+    z-index: -1;
     overflow: hidden;
     pointer-events: none;
-    background:
-      radial-gradient(circle at 50% 42%, rgb(59 99 171 / 0.18), transparent 29rem),
-      linear-gradient(#050916, #030713 72%, #02050d);
 
     // Faint grid pattern.
     &::before {
