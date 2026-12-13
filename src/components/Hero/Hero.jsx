@@ -1,3 +1,4 @@
+import Starfield from '../Starfield/Starfield.jsx';
 import './Hero.scss';
 
 const linkedInIcon = (
@@ -23,7 +24,7 @@ export default function Hero({ children }) {
   return (
     <section className="hero" aria-labelledby="hero-title">
       <div className="hero__atmosphere" aria-hidden="true">
-        <span className="hero__stars" />
+        <Starfield />
         <span className="hero__beam" />
         <span className="hero__horizon" />
       </div>

@@ -35,26 +35,6 @@
     }
   }
 
-  // Star field from three tiled radial-gradient layers.
-  &__stars {
-    position: absolute;
-    inset: 0;
-    opacity: 0.55;
-    background-image:
-      radial-gradient(circle, #a9c9ff 0 1px, transparent 1.2px),
-      radial-gradient(circle, #5d82bd 0 0.7px, transparent 1px),
-      radial-gradient(circle, #d3e3ff 0 0.6px, transparent 0.9px);
-    background-position:
-      1rem 1.5rem,
-      3.5rem 4rem,
-      6rem 2.2rem;
-    background-size:
-      8.5rem 7rem,
-      11rem 9rem,
-      13rem 11rem;
-    mask-image: linear-gradient(black, transparent 88%);
-  }
-
   // Vertical light beam, tilted in perspective.
   &__beam {
     position: absolute;

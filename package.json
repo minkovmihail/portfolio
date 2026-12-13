@@ -20,6 +20,9 @@
     "test": "react-scripts test",
     "eject": "react-scripts eject"
   },
+  "overrides": {
+    "sass-loader": "^16.0.5"
+  },
   "eslintConfig": {
     "extends": [
       "react-app",
