@@ -2,53 +2,69 @@
 @use '../../styles/variables' as *;
 @use '../../styles/mixins' as *;
 
-.projects {
-  &__header {
-    margin-bottom: clamp(2.5rem, 7vh, 4rem);
-
-    h1 {
-      margin: 0 0 0.9rem;
-      letter-spacing: -0.045em;
-      @include fluid-type(2.1rem, 6vw, 3.2rem);
-    }
-
-    p {
-      max-width: 34rem;
-      margin: 0;
-      color: $color-muted;
-    }
-  }
-}
-
 .project-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
   gap: 1.1rem;
   padding: 0;
   margin: 0;
   list-style: none;
 
   &__card {
-    display: flex;
-    flex-direction: column;
-    gap: 0.7rem;
+    display: block;
     height: 100%;
-    padding: 1.35rem 1.4rem 1.4rem;
+    overflow: hidden;
     background:
       linear-gradient(160deg, rgb(186 213 255 / 0.06), transparent 45%),
       linear-gradient(180deg, #0f1a2e, #0a1220);
     border: 1px solid $color-line-faint;
     border-radius: $radius-card;
+    color: inherit;
     transition:
       border-color $duration-fast ease,
       box-shadow $duration-med ease,
       translate $duration-med $ease-out-soft;
 
     &:hover {
+      color: inherit;
       border-color: $color-line-soft;
       box-shadow: 0 1rem 2.4rem rgb(1 4 9 / 0.5);
       translate: 0 -3px;
+
+      .project-grid__title {
+        color: $color-bright;
+      }
     }
+
+    @include focus-ring;
+  }
+
+  // Placeholder for the real project screenshot.
+  &__screenshot {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 10;
+    background:
+      radial-gradient(circle at 30% 20%, rgb(93 143 229 / 0.16), transparent 55%),
+      linear-gradient(#0b1526, #060c1a);
+    border-bottom: 1px solid $color-line-faint;
+  }
+
+  &__screenshot-label {
+    padding: 0.35rem 0.9rem;
+    border: 1px dashed rgb(136 168 214 / 0.35);
+    border-radius: $radius-pill;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: $color-faint;
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    padding: 1rem 1.15rem 1.15rem;
   }
 
   &__meta {
@@ -59,8 +75,10 @@
   }
 
   &__title {
-    margin: 0;
-    font-size: 1.08rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: $color-title;
+    transition: color $duration-fast ease;
   }
 
   &__year {
@@ -70,27 +88,8 @@
   }
 
   &__description {
-    flex: 1;
-    margin: 0;
-    font-size: 0.9rem;
+    font-size: 0.88rem;
+    line-height: 1.5;
     color: $color-muted;
-  }
-
-  &__tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-    padding: 0;
-    margin: 0.2rem 0 0;
-    list-style: none;
-  }
-
-  &__tag {
-    padding: 0.24rem 0.7rem;
-    background: rgb(114 167 255 / 0.1);
-    border: 1px solid rgb(114 167 255 / 0.18);
-    border-radius: $radius-pill;
-    font-size: 0.74rem;
-    color: $color-accent-strong;
   }
 }

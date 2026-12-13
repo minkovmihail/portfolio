@@ -20,6 +20,18 @@
     }
   }
 
+  // Placeholder for the real portrait image.
+  &__portrait {
+    width: 7.5rem;
+    aspect-ratio: 1;
+    margin-bottom: 1.4rem;
+    background:
+      radial-gradient(circle at 35% 30%, rgb(93 143 229 / 0.2), transparent 60%),
+      linear-gradient(#0e1a30, #070d1c);
+    border: 1px dashed rgb(136 168 214 / 0.35);
+    border-radius: 1.25rem;
+  }
+
   &__section {
     margin-bottom: clamp(3rem, 8vh, 5rem);
 
@@ -27,6 +39,12 @@
       margin-bottom: 0;
     }
   }
+}
+
+.section-subtitle {
+  margin: -0.6rem 0 1.4rem;
+  font-size: 0.9rem;
+  color: $color-faint;
 }
 
 // Recommendations -----------------------------------------------------------
@@ -138,6 +156,13 @@
     margin: 0.1rem 0 0.45rem;
     font-size: 0.9rem;
     color: $color-accent;
+  }
+
+  &__stack {
+    max-width: 34rem;
+    margin: 0 0 0.45rem;
+    font-size: 0.82rem;
+    color: $color-accent-strong;
   }
 
   &__summary {

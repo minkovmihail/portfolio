@@ -1,7 +1,9 @@
 .card-glow {
   position: absolute;
   inset: -1px;
-  z-index: 0;
+  // Behind the card's opaque background; the glow bleeds out around the
+  // edges since the card clips its own content but not this layer.
+  z-index: -1;
   overflow: hidden;
   border-radius: inherit;
   opacity: 0;

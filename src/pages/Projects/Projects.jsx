@@ -1,34 +1,39 @@
 import { projects } from '../../content.js';
 import './Projects.scss';
 
+/**
+ * Card grid of projects, like the reference: each card links out to the
+ * live site and shows a screenshot, title, year and one-line summary.
+ */
 export default function Projects() {
   return (
     <div className="page__inner projects">
-      <header className="projects__header">
-        <h1>Projects</h1>
-        <p>
-          Placeholder intro. A one-line summary of the work below and what
-          ties it together.
-        </p>
-      </header>
+      <h1 className="visually-hidden">Projects</h1>
 
       <ul className="project-grid">
-        {projects.map(({ title, year, description, tags }) => (
+        {projects.map(({ title, year, description, link }) => (
           <li key={title}>
-            <article className="project-grid__card">
-              <div className="project-grid__meta">
-                <h2 className="project-grid__title">{title}</h2>
-                <span className="project-grid__year">{year}</span>
+            <a
+              className="project-grid__card"
+              href={link}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div className="project-grid__screenshot" aria-hidden="true">
+                <span className="project-grid__screenshot-label">
+                  {title}
+                </span>
               </div>
-              <p className="project-grid__description">{description}</p>
-              <ul className="project-grid__tags" aria-label="Technologies">
-                {tags.map((tag) => (
-                  <li className="project-grid__tag" key={tag}>
-                    {tag}
-                  </li>
-                ))}
-              </ul>
-            </article>
+              <div className="project-grid__body">
+                <span className="project-grid__meta">
+                  <span className="project-grid__title">{title}</span>
+                  <span className="project-grid__year">{year}</span>
+                </span>
+                <span className="project-grid__description">
+                  {description}
+                </span>
+              </div>
+            </a>
           </li>
         ))}
       </ul>

@@ -15,12 +15,18 @@ export default function AchievementCard({ title, description, figure = 'spark' }
 
   return (
     <article ref={cardRef} className="achievement-card">
+      <span className="achievement-card__corner achievement-card__corner--top-left" aria-hidden="true" />
+      <span className="achievement-card__corner achievement-card__corner--top-right" aria-hidden="true" />
+      <span className="achievement-card__corner achievement-card__corner--bottom-left" aria-hidden="true" />
+      <span className="achievement-card__corner achievement-card__corner--bottom-right" aria-hidden="true" />
       <CardBorderEffect cardRef={cardRef} />
       <div className="achievement-card__figure" aria-hidden="true">
         <Figure />
       </div>
-      <h3 className="achievement-card__title">{title}</h3>
-      <p className="achievement-card__text">{description}</p>
+      <div className="achievement-card__body">
+        <h3 className="achievement-card__title">{title}</h3>
+        <p className="achievement-card__text">{description}</p>
+      </div>
     </article>
   );
 }

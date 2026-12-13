@@ -18,6 +18,41 @@
       color: $color-muted;
     }
   }
+
+  &__filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 1.6rem;
+  }
+
+  &__chip {
+    padding: 0.35rem 0.9rem;
+    background: rgb(13 23 42 / 0.5);
+    border: 1px solid $color-line-faint;
+    border-radius: $radius-pill;
+    font: inherit;
+    font-size: 0.8rem;
+    color: $color-muted;
+    cursor: pointer;
+    transition:
+      color $duration-fast ease,
+      border-color $duration-fast ease,
+      background $duration-fast ease;
+
+    &:hover {
+      color: $color-bright;
+      border-color: $color-line-soft;
+    }
+
+    &--active {
+      color: $color-bright;
+      background: rgb(114 167 255 / 0.12);
+      border-color: rgb(114 167 255 / 0.35);
+    }
+
+    @include focus-ring;
+  }
 }
 
 .post-list {

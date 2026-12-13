@@ -66,6 +66,8 @@ export const experience = [
     period: '2023 — Present',
     role: 'Senior Role Placeholder',
     org: 'Company Placeholder',
+    stack:
+      'Tech stack: Tool Placeholder, Framework Placeholder, Testing Placeholder',
     summary:
       'One or two sentences on scope, team size and what you owned during this chapter.',
   },
@@ -73,6 +75,8 @@ export const experience = [
     period: '2020 — 2023',
     role: 'Mid-Level Role Placeholder',
     org: 'Another Company Placeholder',
+    stack:
+      'Tech stack: Tool Placeholder, Framework Placeholder, Library Placeholder',
     summary:
       'Highlight the transition into this role and the key systems or products involved.',
   },
@@ -80,6 +84,8 @@ export const experience = [
     period: '2017 — 2020',
     role: 'First Professional Role Placeholder',
     org: 'Earlier Company Placeholder',
+    stack:
+      'Tech stack: Tool Placeholder, Framework Placeholder, Library Placeholder',
     summary:
       'Where the journey started — technologies learned and foundational habits built.',
   },
@@ -87,22 +93,27 @@ export const experience = [
 
 export const faqs = [
   {
-    question: 'What does your process look like?',
+    question: 'What do you specialize in?',
     answer:
-      'Placeholder answer. Walk through discovery, prototyping and delivery in two or three sentences.',
+      'Placeholder answer. Describe your core specialty and the adjacent skills that support it.',
   },
   {
-    question: 'What technologies do you work with?',
+    question: 'Are you available for new opportunities?',
     answer:
-      'Placeholder answer. List the core stack and mention adjacent tools you are comfortable with.',
+      'Placeholder answer. State your current availability and the kinds of roles you are open to.',
   },
   {
-    question: 'Are you open to remote work?',
+    question: 'Do you work remotely?',
     answer:
       'Placeholder answer. State your preferences about remote, hybrid or on-site arrangements.',
   },
   {
-    question: 'How do you like to be contacted?',
+    question: 'Do you mentor developers?',
+    answer:
+      'Placeholder answer. Mention mentoring, reviews or hiring work if it is part of what you do.',
+  },
+  {
+    question: 'How can I get in touch?',
     answer:
       'Placeholder answer. Point people to the best channel and set expectations for response time.',
   },
@@ -113,43 +124,43 @@ export const projects = [
     title: 'Project One',
     year: '2026',
     description:
-      'Placeholder project summary. What is it, who is it for, and what made it interesting to build?',
-    tags: ['React', 'Design'],
+      'Placeholder project summary. Describe the product, your role and the stack in one or two sentences.',
+    link: 'https://example.com',
   },
   {
     title: 'Project Two',
-    year: '2025',
+    year: '2026',
     description:
-      'Placeholder project summary. Mention the stack, your contribution and any notable constraints.',
-    tags: ['TypeScript', 'Node.js'],
+      'Placeholder project summary. A short screenshot stands in where the real project preview would go.',
+    link: 'https://example.com',
   },
   {
     title: 'Project Three',
     year: '2025',
     description:
-      'Placeholder project summary. Link out to a case study or repository when this content is real.',
-    tags: ['Next.js', 'GraphQL'],
+      'Placeholder project summary. Include the outcome if you have numbers: users, uptime, speedups.',
+    link: 'https://example.com',
   },
   {
     title: 'Project Four',
-    year: '2024',
+    year: '2025',
     description:
-      'Placeholder project summary. Keep the grid scannable — one clear sentence per project works well.',
-    tags: ['React Native'],
+      'Placeholder project summary. Older work shows range — experiments and client projects both count.',
+    link: 'https://example.com',
   },
   {
     title: 'Project Five',
     year: '2024',
     description:
-      'Placeholder project summary. Include the outcome if you have numbers: users, uptime, speedups.',
-    tags: ['Python', 'AWS'],
+      'Placeholder project summary. Describe what made this build interesting or technically challenging.',
+    link: 'https://example.com',
   },
   {
     title: 'Project Six',
     year: '2023',
     description:
-      'Placeholder project summary. Older work shows range — don’t be afraid to include experiments.',
-    tags: ['Vue', 'SCSS'],
+      'Placeholder project summary. Keep it short — the card links straight through to the live site.',
+    link: 'https://example.com',
   },
 ];
 
