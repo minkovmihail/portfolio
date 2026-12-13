@@ -25,7 +25,16 @@ export default function Starfield() {
       twinkleDelay: -Math.random() * 7, // s, negative = starts mid-cycle
     }));
     // Duplicate each star one viewport lower for the seamless loop.
-    return [...generated, ...generated.map((star) => ({ ...star, top: star.top + 100 }))];
+    // Keys stay unique: twins get an offset in a separate range.
+    const offset = generated.length;
+    return [
+      ...generated,
+      ...generated.map((star, i) => ({
+        ...star,
+        id: offset + i,
+        top: star.top + 100,
+      })),
+    ];
   }, []);
 
   return (
