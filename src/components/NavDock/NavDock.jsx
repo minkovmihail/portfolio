@@ -23,7 +23,6 @@ export const navItems = [
   { to: '/', label: 'Home', icon: 'home' },
   { to: '/about', label: 'About', icon: 'user' },
   { to: '/projects', label: 'Projects', icon: 'folder' },
-  { to: '/blog', label: 'Blog', icon: 'pencil' },
 ];
 
 /**

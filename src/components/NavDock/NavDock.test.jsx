@@ -37,7 +37,7 @@ describe('NavDock', () => {
     const hrefs = [...container.querySelectorAll('a')].map((a) =>
       a.getAttribute('href')
     );
-    expect(hrefs).toEqual(['/', '/about', '/projects', '/blog']);
+    expect(hrefs).toEqual(['/', '/about', '/projects']);
   });
 
   it('marks the active link', async () => {

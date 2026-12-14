@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import About from './About.jsx';
-import { recommendations, experience, faqs } from '../../content.js';
+import { experience, faqs } from '../../content.js';
 
 describe('About', () => {
   it('renders the page heading and portrait placeholder', () => {
@@ -13,21 +13,6 @@ describe('About', () => {
     expect(
       screen.getByRole('img', { name: 'Portrait placeholder' })
     ).toBeInTheDocument();
-  });
-
-  it('renders all recommendations with names and roles', () => {
-    render(<About />);
-
-    expect(
-      screen.getByRole('heading', { level: 2, name: 'Recommendations' })
-    ).toBeInTheDocument();
-    const figures = document.querySelectorAll('figure');
-    expect(figures).toHaveLength(recommendations.length);
-    recommendations.forEach(({ quote, name, role }, i) => {
-      expect(figures[i]).toHaveTextContent(quote);
-      expect(figures[i]).toHaveTextContent(name);
-      expect(figures[i]).toHaveTextContent(role);
-    });
   });
 
   it('renders the experience timeline with periods and stack lines', () => {

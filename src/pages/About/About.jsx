@@ -1,4 +1,4 @@
-import { recommendations, experience, faqs } from '../../content.js';
+import { experience, faqs } from '../../content.js';
 import './About.scss';
 
 export default function About() {
@@ -13,26 +13,6 @@ export default function About() {
           you are looking for next.
         </p>
       </header>
-
-      <section className="about__section" aria-labelledby="recommendations-heading">
-        <h2 id="recommendations-heading" className="section-heading">
-          Recommendations
-        </h2>
-        <p className="section-subtitle">
-          Kind words from people I&apos;ve worked with
-        </p>
-        <div className="recommendations">
-          {recommendations.map(({ quote, name, role }) => (
-            <figure className="recommendations__item" key={name}>
-              <blockquote>{quote}</blockquote>
-              <figcaption>
-                <strong>{name}</strong>
-                <span>{role}</span>
-              </figcaption>
-            </figure>
-          ))}
-        </div>
-      </section>
 
       <section className="about__section" aria-labelledby="experience-heading">
         <h2 id="experience-heading" className="section-heading">

@@ -40,27 +40,6 @@ export const achievements = [
   },
 ];
 
-export const recommendations = [
-  {
-    quote:
-      'Placeholder recommendation text. Describe the working relationship, what you delivered together and why it mattered.',
-    name: 'First Referee',
-    role: 'Job title · Company',
-  },
-  {
-    quote:
-      'Placeholder recommendation text. A second voice adds credibility — pick someone who can speak to collaboration and ownership.',
-    name: 'Second Referee',
-    role: 'Job title · Company',
-  },
-  {
-    quote:
-      'Placeholder recommendation text. Keep quotes focused on outcomes and strengths rather than generic praise.',
-    name: 'Third Referee',
-    role: 'Job title · Company',
-  },
-];
-
 export const experience = [
   {
     period: '2023 — Present',
@@ -161,40 +140,5 @@ export const projects = [
     description:
       'Placeholder project summary. Keep it short — the card links straight through to the live site.',
     link: 'https://example.com',
-  },
-];
-
-export const posts = [
-  {
-    title: 'First Post Placeholder',
-    date: '2026-11-02',
-    readTime: '6 min read',
-    excerpt:
-      'Placeholder excerpt. Introduce the topic and the takeaway a reader gets by finishing the post.',
-    tags: ['Engineering'],
-  },
-  {
-    title: 'Second Post Placeholder',
-    date: '2026-08-19',
-    readTime: '4 min read',
-    excerpt:
-      'Placeholder excerpt. Short posts are fine — a single lesson with context travels far.',
-    tags: ['Career'],
-  },
-  {
-    title: 'Third Post Placeholder',
-    date: '2026-05-07',
-    readTime: '8 min read',
-    excerpt:
-      'Placeholder excerpt. Long-form pieces deserve a clear structure and a strong opening paragraph.',
-    tags: ['Engineering', 'Design'],
-  },
-  {
-    title: 'Fourth Post Placeholder',
-    date: '2026-01-23',
-    readTime: '5 min read',
-    excerpt:
-      'Placeholder excerpt. Summarize what changed and why it mattered to your day-to-day work.',
-    tags: ['Tooling'],
   },
 ];

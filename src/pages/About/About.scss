@@ -47,56 +47,6 @@
   color: $color-faint;
 }
 
-// Recommendations -----------------------------------------------------------
-.recommendations {
-  display: grid;
-  gap: 1.1rem;
-
-  &__item {
-    margin: 0;
-    padding: 1.4rem 1.5rem;
-    @include glass-surface;
-    border-radius: $radius-card;
-
-    blockquote {
-      margin: 0 0 1rem;
-      color: $color-bright;
-      font-size: 0.98rem;
-      line-height: 1.65;
-      text-wrap: pretty;
-
-      &::before {
-        content: '“';
-        margin-right: 0.1em;
-        color: $color-accent;
-      }
-
-      &::after {
-        content: '”';
-        margin-left: 0.1em;
-        color: $color-accent;
-      }
-    }
-
-    figcaption {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: 0.25rem 0.7rem;
-      font-size: 0.85rem;
-    }
-
-    strong {
-      color: $color-title;
-      font-weight: 600;
-    }
-
-    span {
-      color: $color-faint;
-    }
-  }
-}
-
 // Experience timeline ---------------------------------------------------------
 .timeline {
   position: relative;
