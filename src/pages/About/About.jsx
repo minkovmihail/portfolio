@@ -8,9 +8,13 @@ export default function About() {
         <h1>About me</h1>
         <div className="about__portrait" role="img" aria-label="Portrait placeholder" />
         <p>
-          Placeholder biography. Use this space to tell your story in two or
-          three paragraphs — where you are based, what drives you, and what
-          you are looking for next.
+          I'm a Senior Software Engineer with over 15 years of experience building web applications, from complex enterprise platforms to customer-facing products. Throughout my career, I've worked with a wide range of technologies, including React, Angular, Ember.js and Node.js, taking on challenges across frontend architecture, full-stack development and application modernization.
+        </p> 
+        <p>
+          I enjoy solving difficult technical problems, exploring different approaches and turning complex requirements into effective, maintainable solutions. I'm particularly interested in software architecture, scalable frontend applications and emerging development tools. I also actively incorporate agentic AI tools such as OpenCode and Claude Code into my workflow, combining their capabilities with practical engineering experience and technical judgment.
+        </p>
+        <p>
+          I'm currently exploring new professional opportunities where I can combine hands-on development with architectural thinking and technical consulting. I enjoy working on challenging projects, sharing knowledge and helping teams make sound technical decisions. My preferred direction is to continue growing as a technical expert while remaining closely involved in building software.
         </p>
       </header>
 

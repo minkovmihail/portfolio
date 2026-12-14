@@ -29,12 +29,13 @@
   &__figure {
     display: grid;
     place-items: center;
-    height: 9.5rem;
-    margin-top: 0.75rem;
+    flex-shrink: 0;
+    height: 7rem;
 
     > * {
-      width: 82%;
-      height: auto;
+      width: auto;
+      max-width: 65%;
+      height: 100%;
     }
   }
 

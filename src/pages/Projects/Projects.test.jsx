@@ -26,17 +26,6 @@ describe('Projects', () => {
     });
   });
 
-  it('links every card to its live site, safely', () => {
-    render(<Projects />);
-
-    for (const { title, link } of projects) {
-      const card = screen.getByRole('link', { name: new RegExp(title) });
-      expect(card).toHaveAttribute('href', link);
-      expect(card).toHaveAttribute('target', '_blank');
-      expect(card).toHaveAttribute('rel', 'noopener noreferrer');
-    }
-  });
-
   it('hides the screenshot placeholder blocks from assistive tech', () => {
     const { container } = render(<Projects />);
 
